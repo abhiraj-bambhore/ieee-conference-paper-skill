@@ -20,7 +20,21 @@ npx skills add abhiraj-bambhore/ieee-conference-paper-skill --skill ieee-confere
 
 Write, format, humanize, and validate IEEE conference papers (`IEEEtran`, two-column, max 6 pages) from title to compiled PDF with verified citations.
 
-- **11-stage gated workflow**: Intake → Literature harvest & BibTeX verification → Author block → Abstract → Index Terms → Introduction → Related Work / Literature Survey → Methodology → Experimental Study / Results and Discussion → Conclusion → References & PDF validation.
+- **11-stage gated workflow**:
+
+  | Stage | Step | What happens |
+  |---|---|---|
+  | 0 | **Intake** | Collect title, conference/CFP, review mode, page size, and output format |
+  | 1 | **Research Harvest** | Search, benchmark, and verify 15–25 real references into `references.bib` |
+  | 2 | **Authors** | Format 3-per-row author block (or anonymize for double-blind review) |
+  | 3 | **Abstract** | Draft 150–250 word 4-move summary (problem, gap, approach, results) |
+  | 4 | **Index Terms** | Select 4–8 alphabetical IEEE taxonomy keywords |
+  | 5 | **Introduction** | Context, problem gap, concrete contributions, and paper organization |
+  | 6 | **Related Work / Literature Survey** | Thematic clusters with headline results and gap statement |
+  | 7 | **Methodology** | System design, vector diagrams, and numbered equations |
+  | 8 | **Experimental Study & Results** | Setup, real-data tables/plots, baseline comparisons, and limitations |
+  | 9 | **Conclusion** | Key findings with numbers, limitations, and future work |
+  | 10–11 | **References & Validation** | Verify DOIs/arXiv IDs, compile LaTeX, and validate every PDF page |
 - **Built-in scripts**:
   - `scripts/verify_refs.py` — Crossref & arXiv verification (prevents fabricated citations).
   - `scripts/validate_ieee.py` — Page-by-page IEEE PDF format validator (margins, fonts, columns, captions, references).
