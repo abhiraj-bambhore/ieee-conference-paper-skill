@@ -20,8 +20,9 @@ except ImportError:
 PT = 72.0
 SIZES = {"letter": (612.0, 792.0), "a4": (595.3, 841.9)}
 # Allowed text window (points) for each paper size: (left, right_inset, top, bottom_inset)
-WINDOW = {"letter": (43.0, 43.0, 46.0, 65.0), "a4": (38.0, 38.0, 50.0, 115.0)}
-COL_W = 252.0            # 3.5 in
+WINDOW = {"letter": (43.0, 43.0, 46.0, 65.0), "a4": (38.0, 38.0, 50.0, 65.0)}
+COL_W_BY_SIZE = {"letter": 252.0, "a4": 248.0}  # 3.50 in (Letter), ~3.45 in (A4)
+COL_W = 252.0            # 3.5 in default for heuristic checks
 TIMES_RE = re.compile(r"times|nimbusrom|termes|liberationserif|txfonts|stix|ptserif", re.I)
 MATH_RE = re.compile(r"^(cm|msam|msbm|lm|mathematicalpi|symbol|stix|txmi|txsy|rsfs|euex|eufm|eusm|wasy)", re.I)
 ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"]
@@ -138,6 +139,8 @@ def main():
     R = Report()
     pw, ph = SIZES[a.paper_size]
     wl, wr, wt, wb = WINDOW[a.paper_size]
+    col_target = COL_W_BY_SIZE[a.paper_size]
+    col_tol = 5 if a.paper_size == "letter" else 7
 
     pdf = pdfplumber.open(a.pdf)
     n = len(pdf.pages)
@@ -192,8 +195,8 @@ def main():
             wl_, wr_ = L1 - L0, R1 - R0
             gutter = R0 - L1
             msgs = []
-            if abs(wl_ - COL_W) > 5: msgs.append(f"left column width {wl_/PT:.2f} in (want 3.50)")
-            if abs(wr_ - COL_W) > 5: msgs.append(f"right column width {wr_/PT:.2f} in (want 3.50)")
+            if abs(wl_ - col_target) > col_tol: msgs.append(f"left column width {wl_/PT:.2f} in (want {col_target/PT:.2f})")
+            if abs(wr_ - col_target) > col_tol: msgs.append(f"right column width {wr_/PT:.2f} in (want {col_target/PT:.2f})")
             if not (6 <= gutter <= 21): msgs.append(f"gutter {gutter/PT:.2f} in (want 0.17-0.25)")
             (R.fail if msgs else R.ok)("columns", "; ".join(msgs) if msgs else f"2 columns, {wl_/PT:.2f} in and {wr_/PT:.2f} in, gutter {gutter/PT:.2f} in", i)
         elif i > 1 and left and not right and i < n:

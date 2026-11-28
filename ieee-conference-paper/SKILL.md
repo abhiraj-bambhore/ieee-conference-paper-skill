@@ -32,26 +32,26 @@ Guide a user from a paper title to a validated, submission-ready IEEE conference
 | `scripts/validate_ieee.py` | Validating the compiled PDF page by page |
 | `sample-papers/` | Reference papers the user drops in; read for style and layout patterns only — never copy content |
 
-## Learning from sample papers
+## Learning from sample papers (style & structure only)
 
-If the user drops papers into `sample-papers/`, read them before Stage 0 and extract the following. Use only for calibration — never quote, paraphrase, or reproduce content.
+If the user drops papers into `sample-papers/`, read them before Stage 0 to calibrate **content structure and writing style only** — never quote, paraphrase, or reproduce content, and **never** override the official IEEE format spec (`references/ieee-format-spec.md`) with sample-paper layout deviations.
+
+**Strict separation:**
+- **Official IEEE rules govern all formatting** (non-negotiable): paper size (US Letter default, A4 only if CFP specifies), margins, column width, gutter, Times/Times New Roman fonts, exact font sizes (24 pt title, 11 pt authors, 9 pt abstract/keywords, 10 pt body single-spaced, 8 pt captions/references), 0 pt inter-paragraph spacing, 150–250 word abstract, 4–8 alphabetical Index Terms ending with a period, 300+ dpi figures, and **no running headers, footers, or page numbers** (published IEEE Xplore PDFs show conference headers and copyright footers added after acceptance — never copy those into a submission).
+- **Sample papers guide structure & style only** (extracted into a calibration table):
 
 | What to extract | How to use it |
 |---|---|
-| Abstract word count and four-move order (problem / gap / approach / result) | Calibrate Stage 3 target length and move sequence |
-| Section names and count (e.g., "Literature Survey" vs "Related Work"; "Experimental Study" as separate from "Results and Discussion") | Propose matching section names and decide whether to split Experiments from Results |
-| Average words per section (introduction, survey, methodology, experiments, results, conclusion) | Adjust page-budget defaults in the page budget table |
-| Subsection count and lettering depth (A–F within one section is normal) | Plan subsection breakdown during method and experiments stages |
-| Citation density (references per page, citations per paragraph) | Calibrate Stage 1 pool size and reference target |
-| Figure and table count per page; caption punctuation and label format ("Fig. N." below; "TABLE N." above, Roman numerals, full caps) | Set figure/table ratio expectations; match caption style exactly |
-| Author block layout: rows × columns, shared vs individual affiliations, email style | Pre-fill the authorcell layout before Stage 2 |
-| Running page header: conference name printed on each page (published papers); absent in pre-submission drafts | Add `\markboth{}{Conference Name}` only when user specifies a conference |
-| Sentence length distribution (short / medium / long split) | Match rhythm in humanizing step |
-| Heading wording patterns (noun-phrase vs verb-phrase; "Methodology" vs "Proposed Method"; "Results and Discussion" vs separate sections) | Mirror section and subsection naming unless user asks otherwise |
-| Paper organization sentence placement (last paragraph of Introduction, present in most papers) | Always include organization paragraph in Stage 5 Introduction |
-| Em-dash usage: `Abstract—` and `Keywords—` labels use an em-dash with no space, not a colon or three-dash | Enforce correct em-dash in all front-matter labels |
+| Section names and count (e.g., "Literature Survey" vs "Related Work"; "Experimental Study" split vs combined "Results and Discussion") | Propose matching section names and decide whether to split Experiments from Results |
+| Average words per section (introduction, survey, methodology, experiments, results, conclusion) | Adjust page-budget defaults in the page budget table (while staying ≤ 6 pages) |
+| Subsection count and lettering depth (e.g., A–F within Methodology) | Plan subsection breakdown during method and experiments stages |
+| Citation density (references per page, citations per paragraph) | Calibrate Stage 1 pool size and reference target (still ≥ 15 minimum) |
+| Figure and table ratio; hardware/component table usage | Set figure/table expectations (still enforcing official `Fig. N.` / `TABLE N.` rules) |
+| Author block grouping preference (shared vs individual affiliation block) | Choose between individual `\authorcell` or shared `\IEEEauthorblockA` when all authors share one institution |
+| Sentence length distribution (short / medium / long split) | Match prose rhythm in the humanizing step |
+| Paper organization paragraph in Introduction | Include the closing roadmap paragraph in Stage 5 |
 
-Report the extracted patterns in one compact table after Stage 0 intake, labelled "Style learned from your sample paper(s)." If no sample papers are present, skip this step silently.
+Report the extracted patterns in one compact table after Stage 0 intake, labelled "Style learned from your sample paper(s)" alongside a one-line note confirming official IEEE formatting rules remain locked. If no sample papers are present, skip this step silently.
 
 ## Working folder and state
 

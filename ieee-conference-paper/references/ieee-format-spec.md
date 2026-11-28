@@ -22,23 +22,23 @@
 ## 2. Page and columns
 | Item | US Letter (default) | A4 (`[conference,a4paper]`) |
 |---|---|---|
-| Page | 8.5 x 11 in (612 x 792 pt) | 210 x 297 mm |
-| Top margin (text starts) | about 0.75 in | 19 mm |
-| Bottom margin | about 1 in | 43 mm |
-| Left / right | about 0.65-0.67 in (LaTeX), 0.625 in (Word) | 14.32 mm |
-| Columns | 2, each 3.5 in (252 pt, 88.9 mm) | 2, each about 3.45 in |
-| Gutter | about 0.17 in (LaTeX), 0.25 in (Word) | 6.35 mm |
+| Page | 8.5 x 11 in (612 x 792 pt) | 210 x 297 mm (8.27 x 11.69 in) |
+| Top margin (text starts) | about 0.75 in | 19 mm (0.75 in) |
+| Bottom margin | about 1.0 in | 43 mm (LaTeX `IEEEtran`) / ~1.0 in (Word A4) |
+| Left / right | about 0.65–0.67 in (LaTeX), 0.625 in (Word) | 14.32 mm (0.56–0.63 in) |
+| Columns | 2, each 3.50 in (252 pt, 88.9 mm) | 2, each ~3.45 in (248 pt, 87.5 mm) |
+| Gutter | about 0.17 in (LaTeX), 0.25 in (Word) | 6.35 mm (0.25 in Word) / ~0.17 in (LaTeX) |
 | Full-width width | 7.16 in (LaTeX) | about 7.1 in |
 
 Text is fully justified. The title block, author block and full-width figures span both columns. Maximum length is the conference limit (default 6 pages including references and figures).
 
-## 3. Fonts and sizes (Letter, measured)
+## 3. Fonts, sizes, and spacing (Letter, measured)
 | Element | Font | Size |
 |---|---|---|
-| Body text | Times (Nimbus Roman 9 in TeX Live; Times New Roman in Word) | 10 pt, single spacing |
+| Body text | Times (Nimbus Roman 9 in TeX Live; Times New Roman in Word) | 10 pt, single spacing (~11–12 pt line leading) |
 | Title | Times | 24 pt (measured 23.9), centered |
 | Author names | Times | 11 pt |
-| Affiliation, city, email | Times italic | 9-10 pt |
+| Affiliation, city, email | Times italic | 9–10 pt |
 | Abstract text | Times bold | 9 pt, label "Abstract—" bold italic (em-dash, no space after) |
 | Index Terms | Times bold | 9 pt, label "Index Terms—" bold italic (em-dash, no space after) |
 | Section headings | Times small caps, centered | 10 pt capital, 8 pt small |
@@ -47,7 +47,7 @@ Text is fully justified. The title block, author block and full-width figures sp
 | References | Times | 8 pt |
 | Footnotes | Times | 8 pt |
 
-Paragraph first-line indent about 0.17 in, no blank line between paragraphs. All fonts embedded, no Type 3 fonts. Math uses Computer Modern or Times-compatible math; text in figures may use other embedded fonts.
+Paragraph spacing: **0 pt before and after** (no blank line between paragraphs), with a first-line indent of **about 0.17 in** (`1 em` in `IEEEtran`). Section and subsection spacing is controlled automatically by `IEEEtran` — never insert manual `\vspace` or blank lines. All fonts must be embedded, with no Type 3 fonts. Math uses Computer Modern or Times-compatible math; text in figures may use other embedded fonts.
 
 ## 4. Front matter
 - Title: sentence-case style with major words capitalized, no trailing period, no abbreviations unless universal, avoid formulas.
@@ -60,9 +60,9 @@ Paragraph first-line indent about 0.17 in, no blank line between paragraphs. All
 - Level 3: `1) Run-in heading.` italic, run into the paragraph.
 - Never leave a heading as the last line of a column. Never use more than three levels in six pages.
 
-## 5a. Running page header
-- In author-submitted (pre-publication) drafts the header area is blank; IEEEtran does not add a conference name automatically.
-- In camera-ready or published papers, the conference short name appears as a running header on each page (e.g., "20XX IEEE International Conference on ... (CONF)"). Add `\markboth{Conference Short Name}{Conference Short Name}` only when the user provides a conference name and is preparing camera-ready copy, or when the CFP explicitly requires it.
+## 5a. Running headers and footers
+- **Submitted conference drafts must have NO running headers, footers, or page numbers.** `IEEEtran` in `conference` mode leaves them blank by default.
+- Conference headers (e.g., `"20XX IEEE International Conference..."`), ISBN/copyright footers, and `"Authorized licensed use limited to..."` watermarks seen in published IEEE Xplore PDFs are injected by the publisher after acceptance — never add them to a draft unless the conference CFP explicitly provides camera-ready copyright text.
 
 ## 6. Figures, tables, equations
 - Figures: caption below, "Fig. 1." with Arabic numerals, 8 pt, centered when one line. Cite as "Fig. 1" (write "Figure 1" only at the start of a sentence). Place near first mention, never more than one page away. Width: one column (3.5 in) or full width (7.16 in), nothing in between.
