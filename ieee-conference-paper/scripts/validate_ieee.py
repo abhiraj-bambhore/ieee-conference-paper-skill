@@ -435,7 +435,7 @@ def main():
         if re.search(r"(?<![\\`])\"[A-Za-z][^\"\n]*\"", body_tex):
             R.warn("tex-quotes", "straight double quotes in the .tex render as closing quotes; use ``text'' for opening and closing quotes")
         if not re.search(r"\\documentclass\[[^\]]*conference[^\]]*\]\{IEEEtran\}", tex):
-            R.fail("documentclass", "expected \\documentclass[conference]{IEEEtran}")
+            R.fail("documentclass", "expected \\documentclass[conference,letterpaper]{IEEEtran} (or [conference,a4paper] for A4 conferences)")
 
     # ---- output
     p_, w_, f_ = R.counts()

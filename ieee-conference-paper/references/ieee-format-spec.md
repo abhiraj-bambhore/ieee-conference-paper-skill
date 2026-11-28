@@ -14,7 +14,7 @@
 11. Word (.docx) mapping
 
 ## 1. Source of truth and caveats
-- The official LaTeX class is `IEEEtran` with the `conference` option. The US Letter numbers below were **measured from a PDF compiled with IEEEtran 1.8b**. The Word-template and A4 numbers come from IEEE's published conference template as recalled when this skill was written and were **not measured here**; if the conference is strict, check them against the current IEEE template. Where the Word template and the LaTeX class differ slightly (side margins 0.625 in vs about 0.67 in, gutter 0.25 in vs about 0.17 in), both are accepted by IEEE PDF eXpress. Never change class dimensions to "match" the other one.
+- The official LaTeX class is `IEEEtran` with the `[conference,letterpaper]` option (use `[conference,a4paper]` only when the CFP specifies A4). The US Letter numbers below were **measured from a PDF compiled with IEEEtran 1.8b**. The Word-template and A4 numbers come from IEEE's published conference template as recalled when this skill was written and were **not measured here**; if the conference is strict, check them against the current IEEE template. Where the Word template and the LaTeX class differ slightly (side margins 0.625 in vs about 0.67 in, gutter 0.25 in vs about 0.17 in), both are accepted by IEEE PDF eXpress. Never change class dimensions to "match" the other one.
 - A conference-specific template or CFP always overrides this file. If the user supplies one, read it first and list the differences you will follow.
 - Page limits, copyright blocks and any "camera-ready" extras come from the conference, not from IEEE. Ask for the CFP link once, and use the 6-page default if there is none.
 - "Hybrid" conferences only change attendance mode. The paper format is identical.
