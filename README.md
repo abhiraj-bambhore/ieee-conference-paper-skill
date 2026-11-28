@@ -27,7 +27,15 @@ Write, format, humanize, and validate IEEE conference papers (`IEEEtran`, two-co
   - `scripts/section_stats.py` — Word count and 6-page budget estimator.
   - `scripts/build.sh` — `pdflatex` + `bibtex` build loop.
 - **Style calibration**: Drop reference papers into `sample-papers/` locally to calibrate section naming, word budgets, and writing rhythm without copying any content.
+- **Double-blind & camera-ready support**: Supports anonymous review drafts as well as final camera-ready checks (IEEE PDF eXpress & eCF).
+
+## Official IEEE Resources
+
+- [IEEE Conference Paper Templates](https://www.ieee.org/conferences/publishing/templates.html) — Official LaTeX (`IEEEtran`) and Word conference templates
+- [IEEE Template Selector](https://template-selector.ieee.org/) — Find the exact template for your target conference
+- [IEEE Conference Author Center](https://conferences.ieeeauthorcenter.ieee.org/) — Official formatting, submission, and PDF eXpress guidelines
+- [IEEE Xplore](https://ieeexplore.ieee.org/) — Explore published IEEE conference proceedings and papers
 
 ## License
 
-MIT
+[MIT](./LICENSE)
