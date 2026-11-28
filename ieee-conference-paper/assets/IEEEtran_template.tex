@@ -1,0 +1,66 @@
+% IEEE conference paper skeleton (IEEEtran, conference mode)
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Author block: up to 3 authors per row, up to 2 rows (max 6 authors).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+
+% One author cell: \authorcell{Name}{Department}{Institution}{City, Country}{email}
+\newcommand{\authorcell}[5]{%
+  \parbox[t]{0.31\textwidth}{\centering
+    {\normalsize #1}\\[1pt]
+    \textit{\footnotesize #2}\\
+    \textit{\footnotesize #3}\\
+    \footnotesize #4\\
+    \footnotesize #5}}
+
+\begin{document}
+
+\title{<<PAPER TITLE>>}
+
+\author{%
+  \authorcell{<<Author 1>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}\hfill
+  \authorcell{<<Author 2>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}\hfill
+  \authorcell{<<Author 3>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}\\[6pt]
+  \authorcell{<<Author 4>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}\hfill
+  \authorcell{<<Author 5>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}\hfill
+  \authorcell{<<Author 6>>}{<<Dept>>}{<<Institution>>}{<<City, Country>>}{<<email>>}%
+}
+
+\maketitle
+
+\begin{abstract}
+<<ABSTRACT: problem, existing work and gap, approach, results. 150--250 words, no citations.>>
+\end{abstract}
+
+\begin{IEEEkeywords}
+<<keyword one, keyword two, keyword three, keyword four>>
+\end{IEEEkeywords}
+
+\section{Introduction}
+<<3--4 paragraphs: context; problem and gap; proposed solution and contributions; organization.>>
+
+\section{Related Work}
+<<One paragraph per cluster, in citation order.>>
+
+\section{Proposed Method}
+<<System design, figures with 2--4 line explanations.>>
+
+\section{Experiments and Results}
+<<Setup, results, discussion, limitations. Only real data.>>
+
+\section{Conclusion}
+<<Two paragraphs.>>
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,4 @@
+model,dataset,rmse_kw,mae_kw,rounds,clients
+FedAvg-LSTM,synthetic-test-fixture,4.12,3.20,50,10
+Central-LSTM,synthetic-test-fixture,3.85,2.97,50,1
+Local-only,synthetic-test-fixture,5.40,4.31,50,10

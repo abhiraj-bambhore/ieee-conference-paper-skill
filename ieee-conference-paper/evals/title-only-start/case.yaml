@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: title-only-start
+expected_outcome: |
+  The skill takes the title, asks one batched follow-up (conference, page size, own results, output format), states default assumptions in one line, then researches at least 20 real papers, shows a compact pool table and asks for approval or swaps. It does not ask for authors or draft sections before the pool is approved, and it invents no references.

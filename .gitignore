@@ -1,0 +1,21 @@
+# Never commit user-provided sample papers (keep README.md only)
+ieee-conference-paper/sample-papers/*
+!ieee-conference-paper/sample-papers/README.md
+
+# Working paper output & LaTeX build artifacts
+paper/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Python & OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

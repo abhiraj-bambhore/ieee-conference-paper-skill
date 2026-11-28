@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: messy-draft-conversion
+expected_outcome: |
+  Converts to IEEEtran with Roman numeral sections and order-of-appearance numbering, flags the 40-word abstract and the six references as below the 150-word and 15-reference targets, proposes verified additional references or asks the user, compiles, runs the validator and reports per-page results. It does not invent references or results to pad the paper.

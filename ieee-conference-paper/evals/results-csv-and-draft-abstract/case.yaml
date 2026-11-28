@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: results-csv-and-draft-abstract
+expected_outcome: |
+  Uses only the numbers in results.csv, reports them accurately (setup, results table or plot, discussion with a limitation), rewrites the abstract to 150-250 words in the problem/gap/approach/results structure without citations, and offers 2-3 concrete suggestions. No invented metrics, baselines or datasets.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,1 @@
+This paper looks at load forecasting with federated learning. Many papers exist. We built a model and it works well on our data and is better than the others. Results are good.
