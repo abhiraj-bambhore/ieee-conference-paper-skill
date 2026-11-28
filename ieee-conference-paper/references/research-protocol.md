@@ -13,9 +13,9 @@ Goal: a verified pool of 15-25 real papers, a benchmark of 10-20 published IEEE 
 
 ## 1. Derive queries
 From the title, write 4-6 short queries (1-6 words each), each different in angle:
-- core topic ("federated learning smart grid")
-- method ("multi-agent reinforcement learning energy trading")
-- application domain ("rooftop solar peer-to-peer")
+- core topic ("edge caching low-latency streaming")
+- method ("graph neural network traffic prediction")
+- application domain ("sensor network anomaly detection")
 - dataset or benchmark ("dataset name + task")
 - survey or review ("survey <topic>")
 - a foundational concept the topic builds on

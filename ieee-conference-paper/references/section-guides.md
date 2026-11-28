@@ -39,10 +39,10 @@ Cut or rewrite:
 - Claims with no evidence: "outperforms state-of-the-art" without the number, baseline and metric.
 
 Before/after examples:
-- Before: "In today's rapidly evolving energy landscape, peer-to-peer trading plays a crucial role."
-  After: "Rooftop solar owners in many cities can generate more power than they use at noon, yet most still sell the surplus back to the utility at a fixed tariff."
+- Before: "In today's rapidly evolving computing landscape, edge processing plays a crucial role."
+  After: "Roadside cameras at busy intersections generate gigabytes of video per hour, yet most deployments still upload raw frames to a central server over constrained links."
 - Before: "Our novel framework significantly outperforms existing approaches."
-  After: "Our framework lowers mean absolute error from 4.1 to 3.2 kW against the best of the four baselines."
+  After: "Our framework lowers median inference latency from 42 to 29 ms against the best of the four baselines."
 
 Humanizing never changes facts, numbers, citations or meaning. Never paraphrase a source heavily to evade plagiarism detection; cite it and write about it in your own words.
 
