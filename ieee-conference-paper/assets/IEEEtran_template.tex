@@ -1,7 +1,7 @@
 % IEEE conference paper skeleton (IEEEtran, conference mode)
 % Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 % Author block: up to 3 authors per row, up to 2 rows (max 6 authors).
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,letterpaper]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-<<ABSTRACT: problem, existing work and gap, approach, results. 150--250 words, no citations.>>
+% <<ABSTRACT: 150-250 words, no citations. Provide problem, gap, approach, results.>>
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -61,6 +61,8 @@
 <<Two paragraphs.>>
 
 \bibliographystyle{IEEEtran}
+% Ensure the references heading appears in uppercase as required by validator
+\def\refname{REFERENCES}
 \bibliography{references}
 
 \end{document}
