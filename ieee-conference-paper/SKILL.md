@@ -1,6 +1,12 @@
 ---
 name: ieee-conference-paper
 description: Write, format, humanize and validate IEEE conference papers (IEEEtran, two-column, max 6 pages) from title to PDF with verified citations. Use for any IEEE paper, template or format request.
+license: MIT
+compatibility: TeX distribution with IEEEtran (or Word with IEEE template) and Python 3 (pdfplumber, pypdf) for validation.
+metadata:
+  version: "1.1"
+  author: abhiraj-bambhore
+  tags: IEEE, IEEEtran, conference paper, LaTeX, academic writing, citation verification
 ---
 
 # IEEE Conference Paper
@@ -68,7 +74,7 @@ Keep `.ieee-state.json` current after every locked section: title, assumptions (
 
 ### Stage 0: Intake
 Ask for exactly one thing first: **the paper title** (or a topic if there is no title yet). When it arrives, ask one batched follow-up covering:
-- conference name or CFP template (optional; if given, fetch and follow it);
+- conference name, CFP template, and review mode (single-blind vs double-blind; if a CFP is given, fetch and follow it or check the official IEEE Template Selector at `https://template-selector.ieee.org/`);
 - page size (default US Letter; A4 only if the CFP says so);
 - whether they have their own experiments, code, data or results (essential for the Results section);
 - output: LaTeX (default) or Word.
@@ -79,7 +85,7 @@ Apply defaults for anything unanswered, and state the assumptions in one line.
 Follow `references/research-protocol.md` end to end. Result: a verified pool of 15-25 papers (the paper will cite at least 15), a benchmark table from 10-20 published IEEE conference papers on the same or neighbouring topic, and `references.bib`. Show the user the pool as one compact table and ask a single question: approve, or name papers to swap.
 
 ### Stage 2: Authors
-Ask for author names, affiliations, city, country and email in one pasted block. Lay them out **three per row, at most two rows (six authors)** using the \\uthorcell\ macro in the template. Spacing is adjusted automatically: with 1-3 authors use one row, 4-6 authors use two rows with 6 pt between rows. Authors never carry titles (Dr., Prof.).
+If the conference is **double-blind**, skip author names/affiliations for the review draft (use anonymous placeholders, write self-citations in third person, and strip PDF metadata such as \pdfauthor\ if \hyperref\ is used). Otherwise, ask for author names, affiliations, city, country and email in one pasted block. Lay them out **three per row, at most two rows (six authors)** using the \\uthorcell\ macro in the template. Spacing is adjusted automatically: with 1-3 authors use one row, 4-6 authors use two rows with 6 pt between rows. Authors never carry titles (Dr., Prof.).
 
 **Shared affiliation shortcut:** When all authors share the same department and institution, the department and institution may appear as a single shared block below all names rather than repeating in each cell. Use \\\IEEEauthorblockA\ for this layout if the CFP template supports it. Default to individual \\uthorcell\ entries unless the user confirms all authors share one affiliation.
 
@@ -134,7 +140,7 @@ Compile with `scripts/build.sh`, then loop up to three passes:
 2. Render every page to PNG (`pdftoppm -r 80 -png`) and look at each one yourself: author block, heading placement, figure legibility, table rules, column balance on the last page.
 3. Fix what fails (see fixes in `references/ieee-format-spec.md`), recompile, re-check.
 
-Only ask the user when a fix needs a content decision (for example, which paragraph to cut to get under six pages). Deliver: `main.pdf`, `main.tex`, `references.bib`, `figures/`, and a one-page validation report listing every check with pass/fail per page.
+Only ask the user when a fix needs a content decision (for example, which paragraph to cut to get under six pages). Deliver: `main.pdf`, `main.tex`, `references.bib`, `figures/`, and a one-page validation report listing every check with pass/fail per page. Remind the user to run the camera-ready PDF through **IEEE PDF eXpress** (using the conference ID) and complete the **IEEE Copyright Form (eCF)** if required by the conference.
 
 ## Section loop
 
